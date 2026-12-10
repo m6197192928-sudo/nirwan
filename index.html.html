@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mayank Singh Nirwan – Video Editor, Photo Editor & Creative Designer</title>
+<meta name="claude:search" content="Cinematic portfolio website for Mayank Singh Nirwan, a video editor, photo editor and creative designer. Browse services, a filterable project gallery, skills, process and a hire-me form. Styled like an editorial magazine in black, white and electric yellow.">
+<meta name="description" content="Portfolio of Mayank Singh Nirwan: video editing, photo editing, graphic design and motion graphics.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0a0a0a;--dk:#1a1a1a;--gy:#2a2a2a;--wh:#f5f3ee;--yl:#ffe600;--gd:#c9a227;--mu:#a8a8a0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bk);color:var(--wh);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.d{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+a{color:inherit}
+section{padding:96px 6vw;position:relative}
+h2{font-size:clamp(44px,8vw,110px);margin-bottom:40px}
+.y{color:var(--yl)}
+.btn{display:inline-block;padding:16px 28px;font:600 15px Inter,sans-serif;text-decoration:none;border:2px solid var(--yl);background:var(--yl);color:#000;cursor:pointer;transition:.2s}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--yl)}
+.btn.o{background:transparent;color:var(--wh);border-color:var(--wh)}
+.btn.o:hover{background:var(--wh);color:#000}
+:focus-visible{outline:3px solid var(--yl);outline-offset:3px}
+.frame{position:relative}
+.frame::after{content:"";position:absolute;inset:-14px 14px 14px -14px;border:3px solid var(--yl);pointer-events:none}
+.ph{background:linear-gradient(135deg,var(--gy),#111);display:grid;place-items:center;color:var(--mu);font:12px Inter;text-align:center;position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* loader */
+#ld{position:fixed;inset:0;background:var(--bk);z-index:100;display:grid;place-items:center;transition:transform .9s cubic-bezier(.8,0,.2,1)}
+#ld.go{transform:translateY(-100%)}
+#ld .d{font-size:clamp(40px,10vw,120px);color:var(--yl);clip-path:inset(0 100% 0 0);animation:wipe 1.2s forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+/* nav */
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(10,10,10,.82);backdrop-filter:blur(10px)}
+nav .d{font-size:22px;text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:14px;font-weight:600}
+nav ul a:hover{color:var(--yl)}
+#mb{display:none;background:none;border:2px solid var(--yl);color:var(--yl);padding:8px 14px;font:600 14px Inter;cursor:pointer}
+@media(max-width:800px){#mb{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bk);padding:20px 6vw;gap:18px}nav ul.open{display:flex}}
+/* hero */
+#home{min-height:100svh;display:flex;align-items:flex-end;padding-top:120px;background:radial-gradient(ellipse at 75% 20%,rgba(255,230,0,.16),transparent 55%),linear-gradient(160deg,#161616,#050505);overflow:hidden}
+#home video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero{position:relative;max-width:1100px}
+.panel{background:rgba(0,0,0,.62);border-left:6px solid var(--yl);padding:24px 28px;max-width:560px;margin:28px 0}
+h1{font-size:clamp(54px,12vw,190px)}
+h1 span{display:block;overflow:hidden}
+h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 span:nth-child(2) i{animation-delay:.15s}h1 span:nth-child(3) i{animation-delay:.3s}
+@keyframes up{to{transform:none}}
+.name{font:600 14px Inter;letter-spacing:.3em;margin-bottom:18px}
+/* about */
+.ab{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:center}
+.ab .ph{aspect-ratio:4/5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips b{border:1px solid var(--gd);color:var(--gd);padding:4px 12px;font-weight:400;font-size:14px}
+@media(max-width:800px){.ab{grid-template-columns:1fr}}
+/* services */
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;background:var(--gy)}
+.sv article{background:var(--dk);padding:32px 26px;transition:.25s}
+.sv article:hover{background:var(--yl);color:#000}
+.sv h3{font-size:34px;margin-bottom:16px}
+.sv ul{margin:0;padding-left:18px;font-size:15px}
+/* portfolio */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.flt button{background:none;border:1px solid var(--mu);color:var(--wh);padding:9px 16px;font:600 13px Inter;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--yl);color:#000;border-color:var(--yl)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:var(--dk);transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card .ph{aspect-ratio:16/10;font-size:13px}
+.card .ph img{transition:transform .6s}.card:hover .ph img{transform:scale(1.07)}
+.card .in{padding:18px}
+.card small{color:var(--yl);font-weight:600}
+.card h3{font-size:28px;margin:6px 0 14px}
+.card .btn{padding:9px 14px;font-size:13px;margin-right:6px}
+.card[hidden]{display:none}
+/* featured */
+.ft{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;margin-bottom:90px;min-height:420px}
+.ft .ph{grid-column:1/9;grid-row:1;min-height:420px}
+.ft .panel{grid-column:7/13;grid-row:1;position:relative;margin:0;max-width:none;z-index:2}
+.ft:nth-child(even) .ph{grid-column:5/13}.ft:nth-child(even) .panel{grid-column:1/7}
+.ft h3{font-size:clamp(34px,5vw,64px);margin-bottom:12px}
+@media(max-width:800px){.ft{display:block}.ft .panel{margin-top:-60px;margin-left:12px}.ft .ph{min-height:300px}}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 60px}
+.sk div{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.bar{height:6px;background:var(--gy);margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--yl);width:0;transition:width 1.2s}
+/* process */
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+.pr div{border-top:4px solid var(--yl);padding-top:16px}
+.pr .d{font-size:56px;color:var(--gd);display:block}
+.pr h3{font-size:30px}
+/* reviews */
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.rv blockquote{margin:0;background:var(--dk);padding:28px;border-top:4px solid var(--gd)}
+.rv p{color:var(--mu);font-style:italic}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media(max-width:800px){.ct{grid-template-columns:1fr}}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{background:var(--dk);border:1px solid var(--gy);color:var(--wh);padding:14px;font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none}
+#fm{min-height:24px;color:var(--yl);font-weight:600}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+footer{background:var(--yl);color:#000;padding:60px 6vw 40px}
+footer .d{font-size:clamp(40px,9vw,130px)}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:22px;padding:0;margin:24px 0}
+footer a{font-weight:600}
+/* modal */
+#md{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:80;display:none;place-items:center;padding:5vw}
+#md.on{display:grid}
+#md .box{width:min(960px,100%);position:relative}
+#md video{width:100%;max-height:75vh;background:#000}
+#md p{margin:0}
+#cl{position:absolute;right:0;top:-48px}
+/* cursor */
+#cu{position:fixed;width:34px;height:34px;border:2px solid var(--yl);border-radius:50%;pointer-events:none;z-index:200;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;display:none}
+#cu.h{width:60px;height:60px;background:rgba(255,230,0,.2)}
+@media(hover:hover) and (pointer:fine){#cu{display:block}}
+.rv8{opacity:0;transform:translateY(30px);transition:.8s}.rv8.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span i{transform:none}#ld .d{clip-path:none}.rv8{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="ld"><div class="d">Mayank Singh Nirwan</div></div>
+<div id="cu"></div>
+
+<nav>
+<a class="d" href="#home">MSN</a>
+<button id="mb" aria-expanded="false" aria-controls="mn">Menu</button>
+<ul id="mn">
+<li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#skills">Skills</a></li><li><a href="#process">Process</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Hire me</a></li>
+</ul>
+</nav>
+
+<header id="home">
+<!-- To use a background reel: <video autoplay muted loop playsinline src="your-reel.mp4"></video> -->
+<div class="hero">
+<div class="name">MAYANK SINGH NIRWAN</div>
+<h1><span><i>Turning ideas</i></span><span><i>into visual</i></span><span><i class="y">experiences.</i></span></h1>
+<div class="panel">
+<p style="margin:0 0 8px;font-weight:600">Creative Video Editor | Photo Editor | Digital Creator</p>
+<p style="margin:0;color:var(--mu)">I create powerful visual stories through professional editing, creative designs and modern digital experiences.</p>
+</div>
+<a class="btn" href="#portfolio">Explore my work</a> <a class="btn o" href="#contact">Hire me</a>
+</div>
+</header>
+
+<section id="about">
+<div class="ab">
+<div class="frame"><div class="ph" id="profile">Your profile photo<br>(set PROFILE_IMG in the script)</div></div>
+<div class="rv8">
+<h2>Behind the edits.</h2>
+<p>Hi, I’m Mayank Singh Nirwan, a creative editor passionate about transforming ordinary visuals into extraordinary experiences. I focus on video editing, photo manipulation, creative design and digital storytelling.</p>
+<p><b class="y">Creative vision.</b> Every frame should earn its place: clean cuts, honest colour and a rhythm that carries the story.</p>
+<p><b class="y">Editing interests.</b> Cinematic travel films, wedding highlights, short-form reels, portrait retouching and motion posters.</p>
+<div class="chips" id="chips"></div>
+</div>
+</div>
+</section>
+
+<section id="services" style="background:var(--dk)">
+<h2>My services</h2>
+<div class="sv" id="sv"></div>
+</section>
+
+<section id="portfolio">
+<h2>My portfolio</h2>
+<div class="flt" id="flt" role="group" aria-label="Filter projects"></div>
+<div id="grid"></div>
+</section>
+
+<section id="featured" style="background:var(--dk)">
+<div id="ftw"></div>
+</section>
+
+<section id="skills">
+<h2>My skills</h2>
+<div class="sk" id="sk"></div>
+</section>
+
+<section id="process" style="background:var(--dk)">
+<h2>My creative process</h2>
+<div class="pr">
+<div class="rv8"><span class="d">01</span><h3>Understand</h3><p>Understanding the client’s vision.</p></div>
+<div class="rv8"><span class="d">02</span><h3>Create</h3><p>Developing the creative concept.</p></div>
+<div class="rv8"><span class="d">03</span><h3>Edit</h3><p>Professional editing and visual enhancement.</p></div>
+<div class="rv8"><span class="d">04</span><h3>Deliver</h3><p>Delivering the final creative project.</p></div>
+</div>
+</section>
+
+<section id="reviews">
+<h2>Client reviews</h2>
+<div class="rv" id="rv"></div>
+</section>
+
+<section id="contact" style="background:var(--dk)">
+<div class="ct">
+<div>
+<h2>Let’s create something amazing.</h2>
+<p>Have a creative idea or project? Let’s work together and turn your vision into reality.</p>
+<div class="soc" id="soc"></div>
+</div>
+<form id="f">
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Project type<select name="type"><option>Video editing</option><option>Photo editing</option><option>Graphic design</option><option>Motion graphics</option><option>Something else</option></select></label>
+<label>Message<textarea name="msg" rows="5" required></textarea></label>
+<button class="btn" type="submit">Send message</button>
+<div id="fm" role="status"></div>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="d">Mayank Singh Nirwan</div>
+<p style="font-weight:600;margin:8px 0 0">CREATIVITY HAS NO LIMITS.</p>
+<ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul id="fs"></ul>
+</footer>
+
+<div id="md" role="dialog" aria-modal="true" aria-label="Project preview">
+<div class="box"><button class="btn" id="cl">Close</button><div id="mc"></div></div>
+</div>
+
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const PROFILE_IMG="";               // e.g. "me.jpg" or a hosted image URL
+const EMAIL="hello@example.com";    // your email
+const SOCIAL=[["Instagram","https://instagram.com/yourhandle"],["YouTube","https://youtube.com/@yourchannel"],["WhatsApp","https://wa.me/910000000000"],["Email","mailto:"+EMAIL]];
+const SKILLS=[["Video Editing",92],["Photo Editing",90],["Colour Grading",85],["Cinematic Editing",88],["Creative Design",84],["Visual Storytelling",90],["Motion Graphics",75],["Social Media Content",92]];
+const SOFTWARE=["Premiere Pro","After Effects","DaVinci Resolve","Photoshop","Lightroom","Illustrator","CapCut"];
+// img / video: add a file path or URL to replace each sample project
+const PROJECTS=[
+{t:"Himalaya Travel Film",c:"Video Editing",img:"",video:""},
+{t:"Wedding Highlights Reel",c:"Cinematic Edits",img:"",video:""},
+{t:"Brand Promo 30s",c:"Video Editing",img:"",video:""},
+{t:"Portrait Retouch Series",c:"Photo Editing",img:"",video:""},
+{t:"Neon City Composite",c:"Photo Editing",img:"",video:""},
+{t:"Festival Poster Set",c:"Graphic Design",img:"",video:""},
+{t:"Logo Reveal Pack",c:"Motion Graphics",img:"",video:""},
+{t:"Gaming Thumbnail Pack",c:"Thumbnails",img:"",video:""},
+{t:"Documentary Teaser",c:"Cinematic Edits",img:"",video:""}];
+const FEATURED=[
+["The art of editing","Rhythm, timing and colour turn raw footage into a film people finish watching."],
+["Beyond the frame","The best edit adds what the camera could not: mood, memory and meaning."],
+["Visual storytelling","Every project starts with a question: what should the viewer feel in the first three seconds?"],
+["Creative vision","Strong ideas come from clear references, honest feedback and room to experiment."],
+["Every frame matters","From a 15-second reel to a long documentary, each frame is checked before delivery."]];
+const SERVICES={"Video Editing":["Instagram Reels","YouTube Videos","Cinematic Videos","Wedding Highlights","Travel Videos","Promotional Videos","Short-form Content","Documentary Editing"],
+"Photo Editing":["Professional Photo Retouching","Cinematic Colour Grading","Background Replacement","Photo Manipulation","Portrait Editing","Creative Photo Compositing"],
+"Graphic Design":["YouTube Thumbnails","Instagram Posts","Posters","Banners","Social Media Creatives","Event Posters"],
+"Motion Graphics":["Animated Text","Logo Animation","Motion Posters","Video Transitions","Visual Effects"]};
+const REVIEWS=[["Client name","Role / Company"],["Client name","Role / Company"],["Client name","Role / Company"]];
+const CATS=["All Projects","Video Editing","Photo Editing","Cinematic Edits","Graphic Design","Motion Graphics","Thumbnails"];
+/* ===== END EDIT ===== */
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ph=(img,label)=>`<div class="ph">${img?`<img src="${esc(img)}" alt="${esc(label)}" loading="lazy">`:esc(label)}</div>`;
+if(PROFILE_IMG)$("#profile").innerHTML=`<img src="${esc(PROFILE_IMG)}" alt="Mayank Singh Nirwan">`;
+$("#chips").innerHTML=SOFTWARE.map(s=>`<b>${s}</b>`).join("");
+$("#sv").innerHTML=Object.entries(SERVICES).map(([k,v])=>`<article><h3>${k}</h3><ul>${v.map(i=>`<li>${i}</li>`).join("")}</ul></article>`).join("");
+$("#flt").innerHTML=CATS.map((c,i)=>`<button aria-pressed="${i==0}" data-c="${c}">${c}</button>`).join("");
+$("#grid").innerHTML=PROJECTS.map((p,i)=>`<article class="card" data-c="${p.c}">${ph(p.img,"Sample project – replace with your work")}<div class="in"><small>${p.c}</small><h3>${p.t}</h3><button class="btn" data-v="${i}">Watch video</button><button class="btn o" data-p="${i}">View project</button></div></article>`).join("");
+$("#flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#flt button").forEach(x=>x.setAttribute("aria-pressed",x==b));document.querySelectorAll(".card").forEach(c=>c.hidden=b.dataset.c!=="All Projects"&&c.dataset.c!==b.dataset.c)};
+function open_(i,vid){const p=PROJECTS[i];$("#mc").innerHTML=(vid&&p.video?`<video controls autoplay playsinline src="${esc(p.video)}"></video>`:ph(p.img,p.t).replace('class="ph"','class="ph" style="aspect-ratio:16/9"'))+`<h3 style="margin-top:14px">${p.t}</h3><p>${vid&&!p.video?"No video added yet. Set the video field for this project in the script.":p.c}</p>`;$("#md").classList.add("on");$("#cl").focus()}
+$("#grid").onclick=e=>{const b=e.target.closest("button");if(b)open_(b.dataset.v??b.dataset.p,b.dataset.v!==undefined)};
+const close=()=>{$("#md").classList.remove("on");$("#mc").innerHTML=""};$("#cl").onclick=close;$("#md").onclick=e=>{if(e.target.id=="md")close()};addEventListener("keydown",e=>{if(e.key=="Escape")close()});
+$("#ftw").innerHTML=FEATURED.map(([t,d],i)=>`<div class="ft rv8"><div class="frame" style="display:contents">${ph("","Featured image "+(i+1))}</div><div class="panel"><h3>${t}</h3><p style="margin:0;color:var(--mu)">${d}</p></div></div>`).join("");
+$("#sk").innerHTML=SKILLS.map(([n,v])=>`<div><span>${n}</span><span>${v}%</span></div><div class="bar" style="margin-top:-12px"><i data-w="${v}"></i></div>`.replace('<div class="bar"','<div class="bar"')).join("");
+$("#rv").innerHTML=REVIEWS.map(r=>`<blockquote><p>Placeholder: add a real client review here.</p><b>${r[0]}</b><br><small>${r[1]}</small></blockquote>`).join("");
+$("#soc").innerHTML=SOCIAL.map(s=>`<a class="btn o" href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join("");
+$("#fs").innerHTML=SOCIAL.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join("");
+/* form: opens the visitor's email app. To use a service, replace with fetch() to Formspree/EmailJS. */
+$("#f").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Project enquiry: "+d.get("type"))}&body=${encodeURIComponent(d.get("msg")+"\n\n"+d.get("name")+" ("+d.get("email")+")")}`;$("#fm").textContent="Opening your email app. Thank you!"};
+$("#mb").onclick=()=>{const o=$("#mn").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o)};
+$("#mn").onclick=e=>{if(e.target.tagName=="A")$("#mn").classList.remove("open")};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");x.target.querySelectorAll("[data-w]").forEach(b=>b.style.width=b.dataset.w+"%");if(x.target.dataset.w)x.target.style.width=x.target.dataset.w+"%"}}),{threshold:.15});
+document.querySelectorAll(".rv8,.bar i").forEach(n=>io.observe(n));
+const cu=$("#cu");addEventListener("mousemove",e=>{cu.style.left=e.clientX+"px";cu.style.top=e.clientY+"px";cu.classList.toggle("h",!!e.target.closest("a,button,.card"))});
+addEventListener("load",()=>setTimeout(()=>{$("#ld").classList.add("go");setTimeout(()=>$("#ld").remove(),1000)},1400));
+</script>
+</body>
+</html>
